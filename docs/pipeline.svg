@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="1000" viewBox="0 0 640 1000" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="flecha" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#455a64"/>
+    </marker>
+  </defs>
+  <rect width="640" height="1000" fill="#ffffff"/>
+  <text x="320" y="44" text-anchor="middle" font-size="24" font-weight="bold" fill="#263238">Pipeline de datos Yamaha</text>
+
+  <g font-size="15" text-anchor="middle">
+    <rect x="60" y="80" width="160" height="50" rx="8" fill="#e3f2fd" stroke="#1565c0"/>
+    <text x="140" y="111" fill="#0d47a1">YouTube</text>
+    <rect x="240" y="80" width="160" height="50" rx="8" fill="#e3f2fd" stroke="#1565c0"/>
+    <text x="320" y="111" fill="#0d47a1">X</text>
+    <rect x="420" y="80" width="160" height="50" rx="8" fill="#e3f2fd" stroke="#1565c0"/>
+    <text x="500" y="111" fill="#0d47a1">Instagram</text>
+  </g>
+
+  <line x1="140" y1="130" x2="260" y2="180" stroke="#455a64" stroke-width="2" marker-end="url(#flecha)"/>
+  <line x1="320" y1="130" x2="320" y2="180" stroke="#455a64" stroke-width="2" marker-end="url(#flecha)"/>
+  <line x1="500" y1="130" x2="380" y2="180" stroke="#455a64" stroke-width="2" marker-end="url(#flecha)"/>
+
+  <g font-size="15" text-anchor="middle">
+    <rect x="170" y="185" width="300" height="60" rx="8" fill="#eceff1" stroke="#455a64"/>
+    <text x="320" y="213" fill="#263238" font-weight="bold">app.py</text>
+    <text x="320" y="234" fill="#455a64" font-size="13">Playwright, perfil persistente, upsert</text>
+  </g>
+
+  <line x1="320" y1="245" x2="320" y2="300" stroke="#455a64" stroke-width="2" marker-end="url(#flecha)"/>
+
+  <g font-size="15" text-anchor="middle">
+    <ellipse cx="320" cy="335" rx="220" ry="35" fill="#fff8e1" stroke="#f9a825"/>
+    <text x="320" y="331" fill="#4e342e" font-weight="bold">dbo.social_menciones_yamaha</text>
+    <text x="320" y="352" fill="#6d4c41" font-size="13">BD local · upsert por red + id_contenido</text>
+  </g>
+
+  <line x1="320" y1="372" x2="320" y2="425" stroke="#455a64" stroke-width="2" stroke-dasharray="8,6" marker-end="url(#flecha)"/>
+  <text x="335" y="405" font-size="13" fill="#455a64">EXEC social.cargar_modelo (manual)</text>
+
+  <g font-size="15" text-anchor="middle">
+    <rect x="120" y="430" width="400" height="60" rx="8" fill="#e8f5e9" stroke="#2e7d32"/>
+    <text x="320" y="458" fill="#1b5e20" font-weight="bold">social.fact_mencion</text>
+    <text x="320" y="479" fill="#2e7d32" font-size="13">grano: una fila por publicación o comentario</text>
+  </g>
+
+  <g font-size="14" text-anchor="middle">
+    <rect x="90" y="740" width="460" height="54" rx="8" fill="#fff8e1" stroke="#f9a825"/>
+    <text x="320" y="764" fill="#4e342e" font-weight="bold">Todos los datos se guardan en la base de datos local</text>
+    <text x="320" y="784" fill="#6d4c41" font-size="13">SQL Server MONCHS · base TEST (sin nube)</text>
+  </g>
+
+  <g font-size="13" text-anchor="middle" fill="#1b5e20">
+    <rect x="40" y="520" width="110" height="40" rx="6" fill="#f1f8e9" stroke="#7cb342"/>
+    <text x="95" y="545">dim_red</text>
+    <rect x="165" y="520" width="110" height="40" rx="6" fill="#f1f8e9" stroke="#7cb342"/>
+    <text x="220" y="545">dim_tipo</text>
+    <rect x="290" y="520" width="110" height="40" rx="6" fill="#f1f8e9" stroke="#7cb342"/>
+    <text x="345" y="545">dim_idioma</text>
+    <rect x="415" y="520" width="110" height="40" rx="6" fill="#f1f8e9" stroke="#7cb342"/>
+    <text x="470" y="545">dim_autor</text>
+    <rect x="530" y="520" width="90" height="40" rx="6" fill="#f1f8e9" stroke="#7cb342"/>
+    <text x="575" y="545">dim_fecha</text>
+  </g>
+  <g stroke="#7cb342" stroke-width="1.5">
+    <line x1="95" y1="520" x2="260" y2="490"/>
+    <line x1="220" y1="520" x2="290" y2="490"/>
+    <line x1="345" y1="520" x2="345" y2="490"/>
+    <line x1="470" y1="520" x2="380" y2="490"/>
+    <line x1="575" y1="520" x2="380" y2="490"/>
+  </g>
+
+  <line x1="320" y1="490" x2="320" y2="595" stroke="#455a64" stroke-width="2" marker-end="url(#flecha)"/>
+
+  <g font-size="15" text-anchor="middle">
+    <rect x="170" y="600" width="300" height="60" rx="8" fill="#f3e5f5" stroke="#6a1b9a"/>
+    <text x="320" y="628" fill="#4a148c" font-weight="bold">dashboard.py</text>
+    <text x="320" y="649" fill="#6a1b9a" font-size="13">Streamlit: palabras y sensación por red</text>
+  </g>
+
+  <text x="320" y="710" text-anchor="middle" font-size="13" fill="#78909c">Frecuencia: recolección semanal; carga del modelo tras cada recolección</text>
+</svg>

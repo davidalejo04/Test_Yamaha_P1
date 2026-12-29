@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="560" viewBox="0 0 860 560" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+  <rect width="860" height="560" fill="#ffffff"/>
+  <text x="430" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#263238">Esquema social (modelo dimensional)</text>
+
+  <g stroke="#7cb342" stroke-width="2">
+    <line x1="430" y1="250" x2="150" y2="150"/>
+    <line x1="430" y1="250" x2="150" y2="400"/>
+    <line x1="430" y1="250" x2="710" y2="150"/>
+    <line x1="430" y1="250" x2="710" y2="400"/>
+  </g>
+
+  <g>
+    <rect x="300" y="200" width="260" height="210" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+    <rect x="300" y="200" width="260" height="32" rx="8" fill="#2e7d32"/>
+    <text x="430" y="222" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="bold">fact_mencion</text>
+    <text x="316" y="252" fill="#1b5e20">id_origen (PK)</text>
+    <text x="316" y="272" fill="#1b5e20">fecha, red_id, tipo_id</text>
+    <text x="316" y="292" fill="#1b5e20">idioma_id, autor_id</text>
+    <text x="316" y="312" fill="#1b5e20">cuenta_oficial, texto, url</text>
+    <text x="316" y="332" fill="#1b5e20">me_gusta, comentarios,</text>
+    <text x="316" y="350" fill="#1b5e20">compartidos, vistas</text>
+  </g>
+
+  <g>
+    <rect x="50" y="110" width="200" height="90" rx="8" fill="#f1f8e9" stroke="#7cb342" stroke-width="1.5"/>
+    <text x="150" y="134" text-anchor="middle" font-weight="bold" fill="#33691e">dim_red</text>
+    <text x="150" y="158" text-anchor="middle" fill="#558b2f">red_id (PK), red</text>
+    <text x="150" y="178" text-anchor="middle" fill="#558b2f">youtube, x, instagram</text>
+  </g>
+
+  <g>
+    <rect x="610" y="110" width="200" height="90" rx="8" fill="#f1f8e9" stroke="#7cb342" stroke-width="1.5"/>
+    <text x="710" y="134" text-anchor="middle" font-weight="bold" fill="#33691e">dim_autor</text>
+    <text x="710" y="158" text-anchor="middle" fill="#558b2f">autor_id (PK), red_id</text>
+    <text x="710" y="178" text-anchor="middle" fill="#558b2f">autor, UQ (red_id, autor)</text>
+  </g>
+
+  <g>
+    <rect x="50" y="355" width="200" height="90" rx="8" fill="#f1f8e9" stroke="#7cb342" stroke-width="1.5"/>
+    <text x="150" y="379" text-anchor="middle" font-weight="bold" fill="#33691e">dim_tipo / dim_idioma</text>
+    <text x="150" y="403" text-anchor="middle" fill="#558b2f">tipo_id, tipo</text>
+    <text x="150" y="423" text-anchor="middle" fill="#558b2f">idioma_id, idioma</text>
+  </g>
+
+  <g>
+    <rect x="610" y="355" width="200" height="90" rx="8" fill="#f1f8e9" stroke="#7cb342" stroke-width="1.5"/>
+    <text x="710" y="379" text-anchor="middle" font-weight="bold" fill="#33691e">dim_fecha</text>
+    <text x="710" y="403" text-anchor="middle" fill="#558b2f">fecha (PK), anio, mes</text>
+    <text x="710" y="423" text-anchor="middle" fill="#558b2f">dia, semana_iso</text>
+  </g>
+
+  <text x="430" y="520" text-anchor="middle" fill="#78909c">Origen: dbo.social_menciones_yamaha · Carga: EXEC social.cargar_modelo</text>
+</svg>
