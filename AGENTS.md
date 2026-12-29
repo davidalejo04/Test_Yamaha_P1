@@ -21,7 +21,7 @@ aplicación para obtener los datos mas adecuados para análisis de sentimientos 
 
 - Origen: `dbo.social_menciones_yamaha` (base `TEST`, SQL Server `MONCHS`). Una fila por publicación o comentario.
 - Modelo dimensional en el esquema `social` (aprobado): `social.fact_mencion` (grano: una fila por publicación o comentario) con dimensiones `social.dim_red`, `social.dim_tipo`, `social.dim_idioma`, `social.dim_autor` y `social.dim_fecha`.
-- Carga: `EXEC social.cargar_modelo;` reconstruye el modelo completo desde el origen en una transacción. Creación inicial: `modelo_social.sql` (en la carpeta temporal, no en el proyecto).
+- Carga: `EXEC social.cargar_modelo;` reconstruye el modelo completo desde el origen en una transacción. Creación inicial: `sql/modelo_social.sql` (versionado en el repo).
 - No tocar `dbo.dim_*`, `dbo.fact_*`, `dbo.clean_*`, `dbo.stg_*`: pertenecen a otros datos.
 
 

@@ -30,7 +30,7 @@ Reglas de ventana: publicaciones de los últimos 7 días más 24 horas de margen
 
 ## Modelo dimensional: esquema `social`
 
-Creado con `modelo_social.sql` (fuera del proyecto) y recargado con el procedimiento `social.cargar_modelo`. Lo separamos en su propio esquema para no mezclarlo con las tablas `dim_*`, `fact_*`, `clean_*` y `stg_*` de otros datos.
+Creado con `sql/modelo_social.sql` y recargado con el procedimiento `social.cargar_modelo`. Lo separamos en su propio esquema para no mezclarlo con las tablas `dim_*`, `fact_*`, `clean_*` y `stg_*` de otros datos.
 
 Grano del hecho: una fila por publicación o comentario, copiado de `dbo.social_menciones_yamaha`.
 

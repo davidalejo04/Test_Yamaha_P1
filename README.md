@@ -35,8 +35,10 @@ python app.py --iniciar-sesion
 # 2. Recolección semanal (sale con código 0 si las tres redes terminan bien)
 python app.py
 
-# 3. Reconstruir el modelo dimensional desde el origen
-#    (en SQL Server, sobre la base TEST)
+# 3. Crear el modelo dimensional (una vez) y reconstruirlo tras cada recolección
+#    Script: sql/modelo_social.sql (sobre la base TEST)
+sqlcmd -S MONCHS -d TEST -E -i sql\modelo_social.sql
+#    Recarga posterior, en SQL Server:
 EXEC social.cargar_modelo;
 
 # 4. Dashboard
@@ -54,6 +56,7 @@ python -m pytest tests/test_app.py -q
 | `dashboard.py` | Dashboard Streamlit: palabras frecuentes y sensación por red |
 | `tests/test_app.py` | Pruebas unitarias de `app.py` |
 | `specs/001-recoleccion-yamaha/` | Especificación, plan y tareas |
+| `sql/modelo_social.sql` | Crea el esquema `social`, sus tablas y el procedimiento `social.cargar_modelo` |
 | `docs/` | Esquema de datos, pipeline y diagramas |
 | `AGENTS.md`, `MEMORY.md` | Reglas del proyecto y memoria entre sesiones |
 
