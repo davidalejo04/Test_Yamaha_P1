@@ -4,7 +4,7 @@ aplicación para obtener los datos mas adecuados para análisis de sentimientos 
 
 ## Estructura
 
-- Un archivo de recolección (`app.py`) y un dashboard aprobado (`dashboard.py`, en la raíz).
+- Un archivo de recolección (`app.py`) y un dashboard aprobado (`dashboard.py`, en la raíz). `README.md` en la raíz: presentación y guía de uso del repo.
 - Dashboard: `streamlit run dashboard.py` lee `social.fact_mencion` (conexión `MONCHS` / `TEST`, auth Windows). Muestra palabras más usadas y sensación (positiva, neutra o negativa) por red, con léxico propio en español e inglés.
 - Por ahora esta evaluada en ambiente local.
 - Se ejecuta una vez a la semana.
