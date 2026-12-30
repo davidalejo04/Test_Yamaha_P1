@@ -27,6 +27,7 @@ Memoria del proyecto entre sesiones. Máximo ~50 líneas: resume o elimina lo qu
 - X e Instagram exigen cookie de sesión (`auth_token` / `sessionid`); sin ella la red falla aislada (RF-11).
 - YouTube no exige login para lo que se extrae; el canal oficial no tiene contenido reciente.
 
+- **Ventana de X para cuentas oficiales (aprobada 2026-12-29):** comentarios de publicaciones oficiales de X hasta 90 días (`DIAS_CUENTAS_OFICIALES_X`); el resto sigue en 30 días. Se borraron las 280 filas de X previas al cambio (respaldo en `%LOCALAPPDATA%\Temp\opencode\backup_x_antes_ventana_3m.txt`) y se recargó el modelo. X queda vacío hasta la siguiente corrida.
 - **Modelo dimensional (aprobado, opción A):** esquema `social` en `TEST`: `fact_mencion` + `dim_red`, `dim_tipo`, `dim_idioma`, `dim_autor`, `dim_fecha`; procedimiento `social.cargar_modelo`. Carga inicial: 230 filas, cuadra con el origen (likes 89 086 en ambos, todos con autor FK). Sigue sin estar conectado a `app.py`: recargar con `EXEC social.cargar_modelo;` tras cada corrida.
 - Corrida completa de `app.py` detenida a propósito (2026-12-29). Datos guardados en el origen: YouTube 208 filas, Instagram 22. X sin datos; cambios de lectura de X (DOM nuevo) en código, no verificados de punta a punta.
 

@@ -21,7 +21,7 @@ Flujo semanal de punta a punta, desde la recolección hasta el dashboard. Todo c
 Ejecución: `python app.py` (una vez a la semana). Sale con código 0 si las tres redes terminan bien, o 1 si alguna falla o no hay conexión a SQL.
 
 - Redes en orden secuencial: YouTube, X, Instagram. Una pausa mínima de 2 s entre peticiones.
-- Ventana: últimos 7 días más 24 h. Cuentas oficiales: comentarios hasta 30 días.
+- Ventana: últimos 7 días más 24 h. Cuentas oficiales: comentarios hasta 30 días; en X, hasta 90 días.
 - Fallo, captcha o sesión no iniciada en una red: esa red se marca como fallida y las demás siguen.
 - Escritura: cada registro entra con `upsert` por `(red, id_contenido)`. No hay `DELETE`.
 - Sin `--iniciar-sesion` la recolección usa el perfil dedicado `%LOCALAPPDATA%\TestYamaha\perfil-navegador`.

@@ -18,6 +18,13 @@ HOY = datetime(2026, 12, 29, 9, 0, 0)
 # --- T1: ventana vigente y fechas -------------------------------------------------
 
 
+def test_en_ventana_oficial_dias_configurables():
+    hace_80_dias = HOY - timedelta(days=80)
+    assert app.en_ventana_oficial(hace_80_dias, HOY) is False
+    assert app.en_ventana_oficial(hace_80_dias, HOY, app.DIAS_CUENTAS_OFICIALES_X) is True
+    assert app.en_ventana_oficial(HOY - timedelta(days=91), HOY, app.DIAS_CUENTAS_OFICIALES_X) is False
+
+
 def test_ventana_es_de_ocho_dias():
     inicio, fin = app.calcular_ventana(HOY)
     assert inicio == datetime(2026, 12, 21, 9, 0, 0)

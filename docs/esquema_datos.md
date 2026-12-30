@@ -26,7 +26,7 @@ Una fila por publicación (`tipo = 'publicacion'`) o comentario (`tipo = 'coment
 | `vistas` | bigint | sí | Vistas |
 | `fecha_captura` | datetime2(6) | no | Momento de la recolección (UTC) |
 
-Reglas de ventana: publicaciones de los últimos 7 días más 24 horas de margen. Las cuentas oficiales se revisan hasta 30 días para comentarios nuevos.
+Reglas de ventana: publicaciones de los últimos 7 días más 24 horas de margen. Las cuentas oficiales se revisan hasta 30 días para comentarios nuevos (en X, hasta 90 días).
 
 ## Modelo dimensional: esquema `social`
 

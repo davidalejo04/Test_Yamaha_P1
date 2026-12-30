@@ -39,6 +39,7 @@ TERMINO = "yamaha"
 VENTANA_DIAS = 7
 MARGEN_HORAS = 24
 DIAS_CUENTAS_OFICIALES = 30
+DIAS_CUENTAS_OFICIALES_X = 90
 PAUSA_MINIMA_SEG = 2
 TIMEOUT_NAVEGACION_MS = 45_000
 
@@ -81,12 +82,12 @@ def en_ventana(fecha, ventana):
     return inicio <= _a_utc_naive(fecha) <= fin
 
 
-def en_ventana_oficial(fecha, hoy):
-    """True si la fecha cae en los ultimos 30 dias (RF-22, cuentas oficiales)."""
+def en_ventana_oficial(fecha, hoy, dias=DIAS_CUENTAS_OFICIALES):
+    """True si la fecha cae en los ultimos `dias` (RF-22, cuentas oficiales)."""
     if fecha is None:
         return False
     fecha = _a_utc_naive(fecha)
-    return hoy - timedelta(days=DIAS_CUENTAS_OFICIALES) <= fecha <= hoy
+    return hoy - timedelta(days=dias) <= fecha <= hoy
 
 
 def parsear_fecha_iso(texto):
@@ -2021,7 +2022,7 @@ def extraer_x(contexto, ventana, hoy, pausador, registrar):
             corte_busqueda,
             _X_MAX_SCROLLS_BUSQUEDA,
         )
-        corte_oficial = hoy - timedelta(days=DIAS_CUENTAS_OFICIALES)
+        corte_oficial = hoy - timedelta(days=DIAS_CUENTAS_OFICIALES_X)
         _x_listar(
             pagina,
             X_CUENTA,
@@ -2036,14 +2037,16 @@ def extraer_x(contexto, ventana, hoy, pausador, registrar):
             if fecha is None:
                 registrar(None)
                 continue
-            if not en_ventana_oficial(fecha, hoy):
-                continue
             oficial = es_cuenta_oficial("x", cand.get("handle"))
+            dias = DIAS_CUENTAS_OFICIALES_X if oficial else DIAS_CUENTAS_OFICIALES
+            if not en_ventana_oficial(fecha, hoy, dias):
+                continue
+            ventana_comentarios = (hoy - timedelta(days=dias), ventana[1]) if oficial else ventana
             if en_ventana(fecha, ventana):
                 registrar(_x_registro_publicacion(cand, oficial))
             # Optimizacion: con 0 respuestas visibles en el listado no hay comentarios que leer.
             if cand.get("comentarios") != 0:
-                _x_leer_respuestas(pagina, cand, oficial, ventana, pausador, registrar)
+                _x_leer_respuestas(pagina, cand, oficial, ventana_comentarios, pausador, registrar)
     finally:
         try:
             pagina.close()
