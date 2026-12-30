@@ -33,6 +33,11 @@ PALABRAS_EXCLUIDAS = {
     "that", "this", "with", "for", "you", "are", "was", "not", "but", "your", "from",
     "have", "just", "like", "its", "his", "her", "all", "can", "what", "about",
     "era", "solo", "nada", "primer", "new", "great",
+    "unos", "unas", "ese", "esa", "sino", "aunque", "pues", "entonces", "ademas", "además",
+    "mientras", "donde", "según", "segun", "tampoco", "which", "when", "where", "while",
+    "than", "then", "there", "their", "they", "into", "also", "too", "who", "been", "being",
+    "how", "would", "could", "should", "will", "had", "has", "our", "ours", "you're",
+    "really", "very", "still", "out", "one", "more", "get",
 }
 
 POSITIVAS = {
